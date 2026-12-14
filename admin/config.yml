@@ -1,0 +1,89 @@
+
+backend:
+  name: turbo-github
+  turbo_site_id: d2ea13cc-ab26-4c2e-a303-29e853638313
+  branch: main
+
+media_folder: "images/products"
+public_folder: "/images/products"
+
+publish_mode: simple
+
+collections:
+  - name: "products"
+    label: "Products"
+    label_singular: "Product"
+    folder: "products"
+    create: true
+    delete: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{name}} — UGX {{price}}"
+    fields:
+      - label: "Product Name"
+        name: "name"
+        widget: "string"
+
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - "Fashion"
+          - "Furniture"
+          - "Beddings & Curtains"
+          - "Electronics"
+          - "Home Use"
+
+      - label: "Price (UGX)"
+        name: "price"
+        widget: "number"
+        value_type: "int"
+        min: 0
+
+      - label: "Short Description"
+        name: "short_description"
+        widget: "string"
+
+      - label: "Full Product Description"
+        name: "description"
+        widget: "text"
+
+      - label: "Main Product Image"
+        name: "image"
+        widget: "image"
+
+      - label: "Additional Images"
+        name: "additional_images"
+        widget: "list"
+        required: false
+        field:
+          label: "Image"
+          name: "image"
+          widget: "image"
+
+      - label: "Specifications"
+        name: "specifications"
+        widget: "list"
+        required: false
+        field:
+          label: "Specification"
+          name: "specification"
+          widget: "string"
+
+      - label: "Stock Quantity"
+        name: "stock"
+        widget: "number"
+        value_type: "int"
+        min: 0
+        default: 0
+
+      - label: "Availability"
+        name: "available"
+        widget: "boolean"
+        default: true
+
+      - label: "Featured Product"
+        name: "featured"
+        widget: "boolean"
+        default: false
