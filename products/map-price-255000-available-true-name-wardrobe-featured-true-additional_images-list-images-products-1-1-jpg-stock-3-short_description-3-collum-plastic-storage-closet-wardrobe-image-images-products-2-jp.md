@@ -1,6 +1,6 @@
 ---
 name: wardrobe
-category: Furniture
+category: Beddings & Curtains
 price: 255000
 short_description: 3 collum plastic storage closet/ wardrobe
 description: Delivery around ishaka 2k
