@@ -1,6 +1,6 @@
 ---
 name: shoe rack
-category: Fashion
+category: Furniture
 price: 35000
 short_description: 2k transport around ishaka
 description: 5-Tiers Shoe Rack Storage Organizer 18 Pairs Large Capacity
