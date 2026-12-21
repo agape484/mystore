@@ -3,690 +3,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IshakaShopping | Online Shopping in Ishaka, Uganda</title>
-<meta name="description" content="Shop fashion, quality furniture, electronics, beddings, curtains and household products at MyStore Uganda.">
+<title>IshakaShopping | Shop Online in Ishaka, Uganda</title>
+<meta name="description" content="Shop fashion, furniture, electronics, beddings, curtains and household essentials at IshakaShopping. Browse products and order conveniently on WhatsApp in Ishaka, Uganda.">
 <meta name="theme-color" content="#102a43">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#102a43;--blue:#1769aa;--orange:#f28c38;--light:#f5f7fa;--text:#243b53;--muted:#8293a5;--white:#fff}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fff}
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
-.announcement{background:var(--navy);color:#fff;text-align:center;padding:10px;font-size:12px;letter-spacing:.3px}
-.header{background:#fff;border-bottom:1px solid #edf0f3;position:sticky;top:0;z-index:100}
-.header-inner{max-width:1250px;margin:auto;padding:19px 25px;display:flex;align-items:center;justify-content:space-between;gap:25px}
-.logo{font-family:'Manrope',sans-serif;font-size:27px;font-weight:800;color:var(--navy);letter-spacing:-1.5px}
-.logo span,.footer-brand h2 span{color:var(--orange)}
-.search{flex:1;max-width:480px;position:relative}
-.search input{width:100%;padding:14px 48px 14px 18px;border:1px solid #e0e6ec;background:#f7f9fb;border-radius:8px;outline:none;font-size:14px}
-.search input:focus{border-color:var(--blue)}
-.search button{position:absolute;right:13px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:19px}
-.header-actions{display:flex;align-items:center;gap:20px;font-size:13px;font-weight:600}
-.header-actions a:hover,.nav a:hover{color:var(--blue)}
-.nav{border-top:1px solid #f0f2f4}
-.nav-inner{max-width:1250px;margin:auto;padding:13px 25px;display:flex;gap:34px;overflow-x:auto;white-space:nowrap;font-size:13px;font-weight:600}
-.hero{max-width:1250px;margin:30px auto;padding:0 25px}
-.hero-box{min-height:430px;border-radius:15px;overflow:hidden;background:linear-gradient(90deg,rgba(9,29,47,.92),rgba(9,29,47,.35)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=85') center/cover;display:flex;align-items:center;padding:65px;color:#fff}
-.hero-content{max-width:540px}
-.eyebrow{color:#ffb56e;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:20px}
-.hero h1{font-family:'Manrope',sans-serif;font-size:clamp(36px,5vw,58px);line-height:1.12;letter-spacing:-2px;margin-bottom:20px}
-.hero p{color:#e1e8ef;line-height:1.8;font-size:15px;max-width:420px;margin-bottom:30px}
-.primary-btn{display:inline-block;background:var(--orange);color:#fff;padding:15px 27px;border-radius:6px;font-size:14px;font-weight:700;border:0;transition:.2s}
-.primary-btn:hover{background:#dd7524;transform:translateY(-2px)}
-.section{max-width:1250px;margin:75px auto;padding:0 25px}
-.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:27px;gap:15px}
-.section-heading h2{font-family:'Manrope',sans-serif;color:var(--navy);font-size:28px;letter-spacing:-.8px}
-.section-heading p{color:var(--muted);font-size:13px;margin-top:7px}
-.view-all{color:var(--blue);font-size:13px;font-weight:700}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.category{position:relative;height:220px;border-radius:10px;overflow:hidden;cursor:pointer}
-.category img{width:100%;height:100%;object-fit:cover;transition:.4s}
-.category:hover img{transform:scale(1.07)}
-.category-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 75%);display:flex;align-items:end;padding:22px;color:#fff;font-size:19px;font-weight:700}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.product{border:1px solid #edf0f3;border-radius:10px;overflow:hidden;transition:.25s;background:#fff;min-width:0}
-.product:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(16,42,67,.09)}
-.product-image{height:220px;background:#f5f7fa;overflow:hidden;position:relative}
-.product-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
-.product:hover .product-image img{transform:scale(1.05)}
-.badge{position:absolute;top:13px;left:13px;background:#fff;color:var(--blue);padding:6px 10px;font-size:10px;font-weight:800;border-radius:4px}
-.product-info{padding:17px}
-.product-category{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}
-.product-info h3{font-size:15px;margin:9px 0;color:var(--navy)}
-.price{color:var(--blue);font-size:17px;font-weight:800}
-.order-btn{display:block;margin-top:15px;width:100%;padding:11px;border:1px solid var(--navy);border-radius:5px;background:#fff;color:var(--navy);font-weight:700;font-size:12px}
-.order-btn:hover{background:var(--navy);color:#fff}
-.promo{max-width:1200px;margin:75px auto;padding:55px;border-radius:12px;background:#edf4fa;display:flex;align-items:center;justify-content:space-between;gap:25px}
-.promo h2{color:var(--navy);font-family:'Manrope',sans-serif;font-size:30px;margin-bottom:12px}
-.promo p{color:#60758a;font-size:14px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
-.feature{text-align:center;padding:30px 20px;background:var(--light);border-radius:9px}
-.feature-icon{font-size:30px;margin-bottom:15px}
-.feature h3{font-size:15px;color:var(--navy);margin-bottom:9px}
-.feature p{font-size:12px;line-height:1.7;color:var(--muted)}
-footer{background:var(--navy);color:#fff;margin-top:90px;padding:55px 25px 25px}
-.footer-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
-.footer-brand h2{font-family:'Manrope',sans-serif;font-size:26px;margin-bottom:15px}
-.footer-brand p{color:#c1d0df;max-width:330px;font-size:13px;line-height:1.8}
-.footer-column h3{font-size:14px;margin-bottom:18px}
-.footer-column a{display:block;font-size:13px;color:#c1d0df;margin-bottom:13px}
-.copyright{max-width:1200px;margin:45px auto 0;padding-top:22px;border-top:1px solid #34516a;color:#b4c4d4;font-size:12px}
-.empty-results{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)}
-.product-modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);padding:20px;overflow-y:auto}
-.product-modal.active{display:flex;align-items:center;justify-content:center}
-.modal-content{background:#fff;width:100%;max-width:850px;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;position:relative;margin:auto}
-.modal-close{position:absolute;top:12px;right:15px;z-index:2;border:0;background:#fff;border-radius:50%;width:35px;height:35px;font-size:25px}
-.modal-image{min-height:400px;background:var(--light)}
-.modal-image img{width:100%;height:100%;object-fit:cover}
-.modal-details{padding:35px}
-.modal-details h2{color:var(--navy);margin:12px 0}
-.modal-details p{line-height:1.7;margin:18px 0;font-size:14px}
-.modal-details h3{margin:20px 0 10px;color:var(--navy);font-size:15px}
-.modal-details ul{padding-left:20px;font-size:13px;line-height:1.9}
-.modal-gallery{display:flex;gap:10px;margin:20px 0;overflow-x:auto}
-.modal-gallery img{width:65px;height:65px;object-fit:cover;border-radius:5px;cursor:pointer}
-.availability{margin-top:15px;font-size:13px;font-weight:700}
-@media(max-width:850px){.categories,.products{grid-template-columns:repeat(2,1fr)}.hero-box{padding:40px;min-height:400px}.promo{margin:50px 20px;padding:35px}}
-@media(max-width:600px){.header-inner{flex-wrap:wrap;gap:13px;padding:15px}.logo{font-size:24px}.search{order:3;flex-basis:100%;max-width:none}.header-actions{gap:12px;font-size:12px}.nav-inner{gap:24px;padding:12px 16px}.hero{padding:0 14px;margin-top:18px}.hero-box{min-height:390px;padding:27px;border-radius:10px}.hero h1{font-size:38px}.section{margin:55px auto;padding:0 15px}.section-heading h2{font-size:23px}.category{height:160px}.categories,.products{gap:12px}.product-image{height:165px}.product-info{padding:12px}.product-info h3{font-size:13px}.price{font-size:15px}.promo{display:block;margin:45px 15px;padding:28px}.promo h2{font-size:25px}.promo .primary-btn{margin-top:22px}.features{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}.modal-content{grid-template-columns:1fr}.modal-image{min-height:250px;height:250px}.modal-details{padding:22px}}
-/* ISHAKASHOPPING PRODUCT CARD ALIGNMENT FIX */
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
-  align-items: stretch;
-}
-
-.product {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-width: 0;
-}
-
-.product-image {
-  height: 220px;
-  flex-shrink: 0;
-}
-
-.product-info {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 17px;
-}
-
-.product-info h3 {
-  min-height: 63px;
-  line-height: 1.4;
-  margin: 9px 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.product-info .price {
-  margin-bottom: 15px;
-}
-
-.order-btn {
-  margin-top: auto;
-  width: 100%;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Tablet */
-@media (max-width: 850px) {
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .product-image {
-    height: 160px;
-  }
-
-  .product-info {
-    padding: 12px;
-  }
-
-  .product-info h3 {
-    font-size: 13px;
-    min-height: 55px;
-  }
-} 
-  /* ISHAKASHOPPING - MOBILE EXPERIENCE IMPROVEMENTS */
-
-@media (max-width: 600px) {
-
-  /* Better mobile header */
-  .header-inner {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 14px;
-  }
-
-  .logo {
-    font-size: 25px;
-    justify-self: start;
-  }
-
-  .search {
-    order: initial;
-    width: 100%;
-    max-width: none;
-  }
-
-  .search input {
-    min-height: 46px;
-    font-size: 14px;
-  }
-
-  /* Organised navigation links */
-  .header-actions {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-    width: 100%;
-    font-size: 11px;
-    text-align: center;
-  }
-
-  .header-actions a {
-    padding: 9px 2px;
-    border: 1px solid #edf0f3;
-    border-radius: 6px;
-    white-space: nowrap;
-  }
-
-  /* Smooth category navigation */
-  .nav-inner {
-    overflow-x: auto;
-    white-space: nowrap;
-    gap: 20px;
-    padding: 13px 14px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .nav-inner::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Better product cards on phones */
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .product {
-    min-width: 0;
-  }
-
-  .product-image {
-    height: 150px;
-  }
-
-  .product-info {
-    padding: 11px;
-  }
-
-  .product-info h3 {
-    font-size: 13px;
-    line-height: 1.4;
-    min-height: 55px;
-  }
-
-  .price {
-    font-size: 14px;
-  }
-
-  .order-btn {
-    min-height: 44px;
-    padding: 10px 5px;
-    font-size: 12px;
-  }
-
-  /* Better product details on phones */
-  .product-modal {
-    padding: 10px;
-  }
-
-  .modal-content {
-    max-height: calc(100dvh - 20px);
-    overflow-y: auto;
-    margin: 10px auto;
-  }
-
-  .modal-image {
-    height: 220px;
-    min-height: 220px;
-  }
-
-  .modal-details {
-    padding: 18px;
-  }
-
-}
+:root{--navy:#102a43;--blue:#1769aa;--orange:#f28c38;--ink:#243b53;--muted:#718096;--line:#e8edf2;--soft:#f5f7fa;--white:#fff;--green:#16834a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:145px}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.announcement{background:var(--navy);color:#fff;text-align:center;padding:8px 14px;font-size:12px;letter-spacing:.15px}
+.site-header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 3px 14px rgba(16,42,67,.06)}
+.header-main{max-width:1280px;margin:auto;min-height:78px;padding:13px 26px;display:grid;grid-template-columns:auto minmax(220px,560px) auto;align-items:center;gap:30px}
+.logo{font-family:Manrope,sans-serif;font-size:27px;font-weight:800;letter-spacing:-1.4px;color:var(--navy);white-space:nowrap}.logo span{color:var(--orange)}
+.search{position:relative;width:100%}.search input{width:100%;height:47px;border:1px solid #dfe6ed;border-radius:7px;background:#f8fafc;padding:0 52px 0 16px;color:var(--ink);outline:none;font-size:14px}.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,105,170,.09)}.search button{position:absolute;right:5px;top:5px;width:38px;height:37px;border:0;border-radius:5px;background:transparent;color:var(--navy);font-size:23px}.header-links{display:flex;align-items:center;gap:19px;font-size:13px;font-weight:700;white-space:nowrap}.header-links a:hover{color:var(--blue)}
+.category-nav{border-top:1px solid #f0f2f4;border-bottom:1px solid var(--line)}.category-nav-inner{max-width:1280px;margin:auto;padding:0 26px;display:flex;align-items:center;gap:8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.category-nav-inner::-webkit-scrollbar{display:none}.category-nav a{display:inline-flex;align-items:center;min-height:43px;padding:0 13px;font-size:12px;font-weight:700;color:#40566d;border-bottom:2px solid transparent}.category-nav a:hover,.category-nav a.active{color:var(--blue);border-bottom-color:var(--orange)}
+main{max-width:1280px;margin:0 auto;padding:0 26px}.products-section{padding:27px 0 48px}.section-top{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:19px}.section-top h1,.section-top h2{font-family:Manrope,sans-serif;color:var(--navy);font-size:25px;line-height:1.2;letter-spacing:-.7px}.section-top p{font-size:13px;color:var(--muted);margin-top:5px}.results-label{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}.product{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;transition:box-shadow .2s,border-color .2s,transform .2s}.product:hover{transform:translateY(-3px);border-color:#d8e1e9;box-shadow:0 9px 24px rgba(16,42,67,.09)}.product-image{height:220px;position:relative;background:#f5f7fa;overflow:hidden}.product-image img{width:100%;height:100%;display:block;object-fit:contain;mix-blend-mode:multiply;transition:transform .25s}.product:hover .product-image img{transform:scale(1.035)}.badge{position:absolute;top:10px;left:10px;background:#fff4e9;color:#b85b13;border-radius:4px;padding:5px 8px;font-size:10px;font-weight:800}.product-info{display:flex;flex-direction:column;flex:1;padding:13px}.product-category{font-size:10px;font-weight:800;letter-spacing:.65px;text-transform:uppercase;color:var(--muted)}.product-info h3{font-size:14px;line-height:1.4;color:var(--navy);margin:7px 0;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.product-description{font-size:11px;color:var(--muted);line-height:1.45;min-height:31px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.price{font-family:Manrope,sans-serif;color:var(--navy);font-size:17px;font-weight:800;margin:10px 0 12px}.product-actions{display:grid;grid-template-columns:1fr;gap:7px;margin-top:auto}.view-btn{min-height:40px;border:1px solid var(--navy);border-radius:5px;background:#fff;color:var(--navy);font-size:12px;font-weight:800}.view-btn:hover{background:var(--navy);color:#fff}.empty-results{grid-column:1/-1;padding:42px 18px;text-align:center;color:var(--muted);background:var(--soft);border-radius:8px;font-size:14px}.loading-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:7px}
+.categories-section{border-top:1px solid var(--line);padding:34px 0 45px}.categories-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.category-tile{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px;padding:12px 14px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--navy);font-size:12px;font-weight:800;transition:.2s}.category-tile:hover{border-color:var(--orange);background:#fffaf5;color:#b85b13}.category-tile span:last-child{font-size:18px;color:var(--orange)}
+.trust-strip{margin:0 0 48px;padding:22px 24px;background:var(--soft);border-radius:9px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.trust-item{display:flex;align-items:center;gap:12px}.trust-icon{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:#e6eef6;color:var(--blue);font-size:18px}.trust-item strong{display:block;color:var(--navy);font-size:12px}.trust-item small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+footer{background:var(--navy);color:#fff;padding:42px 26px 20px}.footer-inner{max-width:1228px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}.footer-brand h2{font-family:Manrope,sans-serif;font-size:25px;margin-bottom:10px}.footer-brand h2 span{color:var(--orange)}.footer-brand p{max-width:350px;color:#c4d0dc;font-size:12px;line-height:1.8}.footer-column h3{font-size:13px;margin-bottom:13px}.footer-column a{display:block;color:#c4d0dc;font-size:12px;margin:8px 0}.footer-column a:hover{color:#fff}.copyright{max-width:1228px;margin:30px auto 0;padding-top:17px;border-top:1px solid #34516a;color:#b8c7d5;font-size:11px}
+.product-modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(5,18,30,.72);padding:18px;overflow-y:auto}.product-modal.active{display:flex;align-items:center;justify-content:center}.modal-content{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:850px;max-height:calc(100vh - 36px);overflow:auto;margin:auto;background:#fff;border-radius:12px}.modal-close{position:absolute;right:12px;top:12px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:var(--navy);font-size:25px;box-shadow:0 2px 8px #0002}.modal-image{min-height:380px;background:var(--soft)}.modal-image img{width:100%;height:100%;object-fit:contain}.modal-details{padding:32px}.modal-details h2{font-family:Manrope,sans-serif;color:var(--navy);font-size:23px;margin:8px 0}.modal-details p{font-size:13px;line-height:1.7;color:#53677a;margin:14px 0}.modal-details h3{font-size:13px;color:var(--navy);margin:18px 0 7px}.modal-details ul{padding-left:18px;font-size:12px;line-height:1.8}.modal-gallery{display:flex;gap:8px;overflow-x:auto;margin:15px 0}.modal-gallery img{width:58px;height:58px;object-fit:contain;border:1px solid var(--line);border-radius:5px;cursor:pointer}.availability{font-size:12px;font-weight:700;color:var(--green);margin-top:12px}.whatsapp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:45px;margin-top:18px;padding:10px 15px;border:0;border-radius:5px;background:#16834a;color:#fff;font-size:13px;font-weight:800}.whatsapp-btn:hover{background:#116b3c}
+@media(max-width:900px){.header-main{grid-template-columns:auto 1fr;gap:15px}.header-links{grid-column:1/-1;justify-content:flex-start}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.product-image{height:200px}.categories-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){html{scroll-padding-top:150px}.announcement{font-size:11px;padding:7px 10px}.header-main{display:grid;grid-template-columns:1fr;gap:10px;padding:11px 14px;min-height:auto}.logo{font-size:24px}.search input{height:44px;font-size:13px}.header-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%;font-size:10px;text-align:center}.header-links a{padding:7px 2px;border:1px solid var(--line);border-radius:5px}.category-nav-inner{padding:0 9px;gap:2px}.category-nav a{min-height:39px;padding:0 10px;font-size:11px}main{padding:0 13px}.products-section{padding:20px 0 35px}.section-top{margin-bottom:14px}.section-top h1,.section-top h2{font-size:21px}.section-top p{font-size:11px}.results-label{font-size:10px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image{height:155px}.product-info{padding:10px}.product-info h3{font-size:12px;min-height:34px;margin:5px 0}.product-description{font-size:10px;min-height:28px}.price{font-size:15px;margin:8px 0 10px}.view-btn{min-height:38px;font-size:11px}.badge{top:7px;left:7px;font-size:9px;padding:4px 6px}.categories-section{padding:25px 0 30px}.categories-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.category-tile{min-height:53px;padding:10px;font-size:11px}.trust-strip{grid-template-columns:1fr;gap:14px;margin-bottom:30px;padding:17px}.footer-inner{grid-template-columns:1fr 1fr;gap:22px}.footer-brand{grid-column:1/-1}.modal-content{grid-template-columns:1fr;max-height:calc(100vh - 20px)}.modal-image{height:220px;min-height:220px}.modal-details{padding:19px}.modal-details h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
-
 <body>
-<div class="announcement">Welcome to IshakaShopping – Shop online and enjoy convenient doorstep delivery around Ishaka!</div>
-
-<header class="header">
-  <div class="header-inner">
-    <a href="index.html" class="logo">Ishaka<span>Shopping.</span></a>
-    <div class="search">
-      <input type="search" id="searchInput" placeholder="Search fashion, furniture, electronics, beddings..." aria-label="Search products">
-      <button type="button" aria-label="Search">⌕</button>
-    </div>
-    <div class="header-actions">
-  <a href="#categories">Categories</a>
-  <a href="#products">Shop Now</a>
-  <a href="about.html">About Us</a>
-  <a href="contact.html">Contact</a>
-</div>
+<div class="announcement">Shop conveniently online · Serving Ishaka and surrounding communities</div>
+<header class="site-header">
+  <div class="header-main">
+    <a class="logo" href="index.html" aria-label="IshakaShopping home">Ishaka<span>Shopping.</span></a>
+    <form class="search" id="searchForm" role="search">
+      <input type="search" id="searchInput" placeholder="Search products, e.g. shoes, wardrobe..." aria-label="Search products">
+      <button type="submit" aria-label="Search">⌕</button>
+    </form>
+    <nav class="header-links" aria-label="Main navigation">
+      <a href="#products">Shop</a><a href="#categories">Categories</a><a href="about.html">About Us</a><a href="contact.html">Contact</a>
+    </nav>
   </div>
-  <nav class="nav">
-    <div class="nav-inner">
-      <a href="#categories" data-filter="all">All Categories</a>
+  <nav class="category-nav" aria-label="Shop by category">
+    <div class="category-nav-inner">
+      <a href="#products" data-filter="all" class="active">All products</a>
+      <a href="#products" data-filter="Fashion">Fashion</a>
       <a href="#products" data-filter="Furniture">Furniture</a>
-      <a href="#products" data-filter="Beddings & Curtains">Beddings & Curtains</a>
+      <a href="#products" data-filter="Beddings & Curtains">Beddings &amp; Curtains</a>
       <a href="#products" data-filter="Electronics">Electronics</a>
       <a href="#products" data-filter="Home Use">Home Use</a>
-      <a href="#products" data-filter="Fashion">Fashion</a>
     </div>
   </nav>
 </header>
-
 <main>
-<section class="hero">
-  <div class="hero-box">
-    <div class="hero-content">
-      <div class="eyebrow">Welcome to IshakaShopping</div>
-      <h1>Shop Online. Get It Delivered to Your Doorstep!</h1>
-      <p>Discover fashion, furniture, electronics, beddings and everyday essentials at IshakaShopping. Serving Ishaka and surrounding communities with convenient doorstep delivery, with a 30-minute delivery goal on eligible orders.</p>
-      <a href="#categories" class="primary-btn">Explore our collection →</a>
+  <section class="products-section" id="products">
+    <div class="section-top">
+      <div><h1 id="productsHeading">Shop products</h1><p>Browse our available products and enquire directly with us.</p></div>
+      <span class="results-label" id="resultsCount" aria-live="polite"></span>
     </div>
-  </div>
-</section>
+    <div class="products" id="productGrid"><div class="empty-results"><span class="loading-dot"></span>Loading products...</div></div>
+  </section>
 
-<section class="section" id="categories">
-  <div class="section-heading">
-    <div><h2>Shop by category</h2><p>Find exactly what your home needs.</p></div>
-  </div>
-  <div class="categories">
-    <a href="#products" class="category" data-category="Furniture" id="furniture">
-      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Furniture">
-      <div class="category-overlay">Furniture →</div>
-    </a>
-    <a href="#products" class="category" data-category="Beddings & Curtains" id="beddings">
-      <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Beddings">
-      <div class="category-overlay">Beddings & Curtains →</div>
-    </a>
-    <a href="#products" class="category" data-category="Electronics" id="electronics">
-      <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600&q=80" alt="Electronics">
-      <div class="category-overlay">Electronics →</div>
-    </a>
-    <a href="#products" class="category" data-category="Home Use" id="home-use">
-      <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600&q=80" alt="Home essentials">
-      <div class="category-overlay">Home Use →</div>
-    </a>
-    <a href="#products" class="category" data-category="Fashion" id="fashion">
-      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80" alt="Fashion and clothing">
-      <div class="category-overlay">Fashion →</div>
-    </a>
-  </div>
-</section>
+  <section class="categories-section" id="categories">
+    <div class="section-top"><div><h2>Shop by category</h2><p>Choose a category to see matching products.</p></div></div>
+    <div class="categories-grid">
+      <a class="category-tile" href="#products" data-category="Fashion">Fashion <span>→</span></a>
+      <a class="category-tile" href="#products" data-category="Furniture">Furniture <span>→</span></a>
+      <a class="category-tile" href="#products" data-category="Beddings & Curtains">Beddings &amp; Curtains <span>→</span></a>
+      <a class="category-tile" href="#products" data-category="Electronics">Electronics <span>→</span></a>
+      <a class="category-tile" href="#products" data-category="Home Use">Home Use <span>→</span></a>
+    </div>
+  </section>
 
-<section class="section" id="products">
-  <div class="section-heading">
-    <div><h2>Featured products</h2><p>Explore our latest products and great finds, available for delivery around Ishaka.</p></div>
-    <a href="#products" class="view-all" id="showAllProducts">Explore products →</a>
-  </div>
-  <div class="products" id="productGrid">
-    <div class="empty-results" id="productStatus">Loading products...</div>
-  </div>
-</section>
-
-<section class="promo">
-  <div><h2>Everything your home needs.</h2><p>Explore our growing collection of everyday essentials.</p></div>
-  <a href="#products" class="primary-btn">Start shopping →</a>
-</section>
-
-<section class="section">
-  <div class="section-heading">
-    <div><h2>Why shop with IshakaShopping?</h2><p>Enjoy convenient online shopping, reliable communication and doorstep delivery around Ishaka.</p></div>
-  </div>
-  <div class="features">
-    <div class="feature"><div class="feature-icon">✦</div><h3>Quality Products</h3><p>Discover carefully selected products for your home and everyday needs.</p></div>
-    <div class="feature"><div class="feature-icon">♡</div><h3>Easy Ordering</h3><p>Contact us directly on WhatsApp to enquire and place your orders.</p></div>
-    <div class="feature"><div class="feature-icon">⌂</div><h3>Convenient Shopping</h3><p>Shop from wherever you are and enjoy delivery to your doorstep around Ishaka.</p></div>
-  </div>
-</section>
+  <section class="trust-strip" aria-label="Shopping information">
+    <div class="trust-item"><span class="trust-icon">✓</span><div><strong>Products to explore</strong><small>Browse our current online collection.</small></div></div>
+    <div class="trust-item"><span class="trust-icon">☏</span><div><strong>Easy WhatsApp enquiries</strong><small>Ask us about products before ordering.</small></div></div>
+    <div class="trust-item"><span class="trust-icon">⌂</span><div><strong>Serving Ishaka</strong><small>Contact us to confirm delivery arrangements.</small></div></div>
+  </section>
 </main>
-
-<div id="productModal" class="product-modal" aria-hidden="true">
-  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalName">
-    <button class="modal-close" type="button" id="modalClose" aria-label="Close">&times;</button>
-    <div class="modal-image"><img id="modalImage" src="" alt="Product image"></div>
-    <div class="modal-details">
-      <div id="modalCategory" class="product-category"></div>
-      <h2 id="modalName"></h2>
-      <div id="modalPrice" class="price"></div>
-      <p id="modalDescription"></p>
-      <h3>Specifications</h3>
-      <ul id="modalSpecifications"></ul>
-      <div id="modalAvailability"></div>
-      <div id="modalGallery" class="modal-gallery"></div>
-      <button id="modalOrderButton" class="primary-btn" type="button">Enquire on WhatsApp</button>
-    </div>
-  </div>
-</div>
-
 <footer>
   <div class="footer-inner">
-    <div class="footer-brand">
-      <h2>My<span>Store.</span></h2>
-      <p>Your destination for fashion, furniture, beddings, curtains, electronics and household essentials. Making shopping easier, every day.</p>
-    </div>
-    <div class="footer-column">
-      <h3>Shop</h3>
-      <a href="#furniture">Furniture</a><a href="#beddings">Beddings & Curtains</a><a href="#electronics">Electronics</a><a href="#home-use">Home Use</a><a href="#fashion">Fashion</a>
-    </div>
-    <div class="footer-column">
-  <h3>Customer care</h3>
-  <a href="#categories">Browse products</a>
-  <a href="#products">Featured products</a>
-  <a href="about.html">About Us</a>
-  <a href="contact.html">Contact Us</a>
-</div>
+    <div class="footer-brand"><h2>Ishaka<span>Shopping.</span></h2><p>Your online destination for fashion, furniture, beddings, curtains, electronics and household essentials. Browse our collection and contact us for convenient ordering around Ishaka.</p></div>
+    <div class="footer-column"><h3>Shop</h3><a href="#products" data-footer-filter="Fashion">Fashion</a><a href="#products" data-footer-filter="Furniture">Furniture</a><a href="#products" data-footer-filter="Beddings & Curtains">Beddings &amp; Curtains</a><a href="#products" data-footer-filter="Electronics">Electronics</a><a href="#products" data-footer-filter="Home Use">Home Use</a></div>
+    <div class="footer-column"><h3>Customer care</h3><a href="#products">Browse products</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a></div>
   </div>
   <div class="copyright">© <span id="year"></span> IshakaShopping. All rights reserved.</div>
 </footer>
+
+<div id="productModal" class="product-modal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <button class="modal-close" type="button" id="modalClose" aria-label="Close product details">&times;</button>
+    <div class="modal-image"><img id="modalImage" src="" alt="Product image"></div>
+    <div class="modal-details">
+      <div id="modalCategory" class="product-category"></div><h2 id="modalName"></h2><div id="modalPrice" class="price"></div>
+      <p id="modalDescription"></p><h3>Specifications</h3><ul id="modalSpecifications"></ul>
+      <div id="modalAvailability" class="availability"></div><div id="modalGallery" class="modal-gallery"></div>
+      <button id="modalOrderButton" class="whatsapp-btn" type="button">Enquire on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 <script>
 "use strict";
-
-// IshakaShopping WhatsApp ordering number.
 const WHATSAPP_NUMBER = "256753675697";
-
-// Public GitHub repository containing Decap CMS product Markdown files.
 const PRODUCTS_API = "https://api.github.com/repos/agape484/mystore/contents/products";
 let allProducts = [];
 let currentProducts = [];
-
 document.getElementById("year").textContent = new Date().getFullYear();
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
-}
-
-function imagePath(path) {
-  if (!path) return "";
-  if (/^(https?:)?\/\//i.test(path) || path.startsWith("data:")) return path;
-  return path.startsWith("/") ? path : "/" + path;
-}
-
-function formatPrice(price) {
-  if (price === undefined || price === null || price === "") return "Price on request";
-  const numericPrice = Number(price);
-  if (!Number.isFinite(numericPrice)) return "Price on request";
-  return "UGX " + numericPrice.toLocaleString("en-UG");
-}
-
-function listValues(items, childKey) {
-  if (!Array.isArray(items)) return [];
-  return items.map(item => {
-    if (typeof item === "string") return item;
-    if (item && typeof item === "object") return item[childKey] || "";
-    return "";
-  }).filter(Boolean);
-}
-
-function setStatus(message) {
-  const grid = document.getElementById("productGrid");
-  grid.innerHTML = '<div class="empty-results">' + escapeHTML(message) + '</div>';
-}
-
-async function fetchProductFile(file) {
-  const response = await fetch(file.download_url);
-  if (!response.ok) throw new Error("Unable to download " + file.name);
-  const markdown = await response.text();
-  const frontmatter = markdown.match(/^---\s*\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-  if (!frontmatter) return null;
-
-  const data = jsyaml.load(frontmatter[1]);
-  if (!data || typeof data !== "object") return null;
-
-  return {
-    ...data,
-    image: imagePath(data.image),
-    additional_images: listValues(data.additional_images, "image").map(imagePath),
-    specifications: listValues(data.specifications, "specification")
-  };
-}
-
-async function loadProducts() {
-  setStatus("Loading products...");
-
-  try {
-    const response = await fetch(PRODUCTS_API, {
-      headers: { "Accept": "application/vnd.github+json" }
-    });
-
-    if (response.status === 404) {
-      setStatus("No products have been published yet. Please check back soon.");
-      return;
-    }
-    if (!response.ok) {
-      throw new Error("GitHub returned HTTP " + response.status);
-    }
-
-    const files = await response.json();
-    if (!Array.isArray(files)) throw new Error("Unexpected response from GitHub.");
-
-    const markdownFiles = files.filter(file =>
-      file.type === "file" && /\.md$/i.test(file.name)
-    );
-
-    const loaded = await Promise.all(
-      markdownFiles.map(file => fetchProductFile(file).catch(error => {
-        console.error("Could not load product file:", file.name, error);
-        return null;
-      }))
-    );
-
-    allProducts = loaded.filter(product =>
-      product && product.name && product.available !== false
-    );
-
-    allProducts.sort((a, b) =>
-      Number(Boolean(b.featured)) - Number(Boolean(a.featured))
-    );
-
-    currentProducts = allProducts;
-    renderProducts(currentProducts);
-  } catch (error) {
-    console.error("IshakaShopping product loading failed:", error);
-    setStatus("We couldn't load products right now. Please refresh the page. If the problem continues, contact IshakaShopping.");
-  }
-}
-
-function renderProducts(products) {
-  const grid = document.getElementById("productGrid");
-  currentProducts = products;
-
-  if (!products.length) {
-    setStatus("No matching products found. Try another search.");
-    return;
-  }
-
-  grid.innerHTML = products.map((product, index) => {
-    const image = product.image || "";
-    return `
-      <article class="product">
-        <div class="product-image">
-          ${product.featured ? '<span class="badge">Featured</span>' : ""}
-          ${image
-            ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}" loading="lazy">`
-            : '<div class="empty-results">Image unavailable</div>'}
-        </div>
-        <div class="product-info">
-          <div class="product-category">${escapeHTML(product.category || "General")}</div>
-          <h3>${escapeHTML(product.name)}</h3>
-          <div class="price">${escapeHTML(formatPrice(product.price))}</div>
-          <button class="order-btn" type="button" data-product-index="${index}">View Product</button>
-        </div>
-      </article>`;
-  }).join("");
-
-  grid.querySelectorAll("[data-product-index]").forEach(button => {
-    button.addEventListener("click", () => openProduct(Number(button.dataset.productIndex)));
-  });
-}
-
-function openProduct(index) {
-  const product = currentProducts[index];
-  if (!product) return;
-
-  const mainImage = document.getElementById("modalImage");
-  mainImage.src = product.image || "";
-  mainImage.alt = product.name || "Product image";
-  document.getElementById("modalCategory").textContent = product.category || "";
-  document.getElementById("modalName").textContent = product.name || "";
-  document.getElementById("modalPrice").textContent = formatPrice(product.price);
-  document.getElementById("modalDescription").textContent =
-    product.description || product.short_description || "Contact us for more information about this product.";
-
-  const specifications = document.getElementById("modalSpecifications");
-  specifications.innerHTML = "";
-  const specs = product.specifications || [];
-  if (specs.length) {
-    specs.forEach(spec => {
-      const li = document.createElement("li");
-      li.textContent = spec;
-      specifications.appendChild(li);
-    });
-  } else {
-    const li = document.createElement("li");
-    li.textContent = "Contact us for product specifications.";
-    specifications.appendChild(li);
-  }
-
-  const stock = Number(product.stock || 0);
-  document.getElementById("modalAvailability").textContent =
-    stock > 0 ? "In stock" : "Availability: Please enquire";
-  document.getElementById("modalAvailability").className = "availability";
-
-  const gallery = document.getElementById("modalGallery");
-  gallery.innerHTML = "";
-  (product.additional_images || []).forEach(image => {
-    const thumbnail = document.createElement("img");
-    thumbnail.src = image;
-    thumbnail.alt = "Additional view of " + product.name;
-    thumbnail.addEventListener("click", () => { mainImage.src = image; });
-    gallery.appendChild(thumbnail);
-  });
-
-  document.getElementById("modalOrderButton").onclick = () =>
-    orderProduct(product.name, product.price);
-
-  const modal = document.getElementById("productModal");
-  modal.classList.add("active");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function closeProductModal() {
-  const modal = document.getElementById("productModal");
-  modal.classList.remove("active");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-document.getElementById("modalClose").addEventListener("click", closeProductModal);
-document.getElementById("productModal").addEventListener("click", event => {
-  if (event.target.id === "productModal") closeProductModal();
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeProductModal();
-});
-
-function orderProduct(productName, price) {
-  if (!WHATSAPP_NUMBER) {
-    alert("WhatsApp ordering will be activated before launch.");
-    return;
-  }
-  const message = encodeURIComponent(
-    "Hello IshakaShopping, I would like to enquire about: " + productName +
-    ". Price: " + formatPrice(price) + "."
-  );
-  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message, "_blank", "noopener");
-}
-
-function filterProducts(query) {
-  const term = query.trim().toLowerCase();
-  const filtered = allProducts.filter(product => {
-    const searchable = [
-      product.name, product.category, product.short_description,
-      product.description, ...(product.specifications || [])
-    ].join(" ").toLowerCase();
-    return searchable.includes(term);
-  });
-  renderProducts(filtered);
-}
-
-document.getElementById("searchInput").addEventListener("input", event => {
-  filterProducts(event.target.value);
-});
-
-document.querySelectorAll(".category").forEach(category => {
-  category.addEventListener("click", event => {
-    event.preventDefault();
-    const selected = category.dataset.category;
-    document.getElementById("searchInput").value = selected;
-    filterProducts(selected);
-    document.getElementById("products").scrollIntoView({ behavior: "smooth" });
-  });
-});
-
-document.querySelectorAll(".nav-inner a[data-filter]").forEach(link => {
-  link.addEventListener("click", event => {
-    event.preventDefault();
-    const selected = link.dataset.filter;
-    document.getElementById("searchInput").value = selected === "all" ? "" : selected;
-    filterProducts(selected === "all" ? "" : selected);
-    document.getElementById("products").scrollIntoView({ behavior: "smooth" });
-  });
-});
-
-document.getElementById("showAllProducts").addEventListener("click", event => {
-  event.preventDefault();
-  document.getElementById("searchInput").value = "";
-  renderProducts(allProducts);
-  document.getElementById("products").scrollIntoView({ behavior: "smooth" });
-});
-
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function imagePath(path){if(!path)return "";if(/^(https?:)?\/\//i.test(path)||path.startsWith("data:"))return path;return path.startsWith("/")?path:"/"+path;}
+function formatPrice(price){if(price===undefined||price===null||price==="")return "Price on request";const n=Number(price);return Number.isFinite(n)?"UGX "+n.toLocaleString("en-UG"):"Price on request";}
+function listValues(items,key){if(!Array.isArray(items))return [];return items.map(item=>typeof item==="string"?item:(item&&typeof item==="object"?item[key]||"":"")).filter(Boolean);}
+function setStatus(message){document.getElementById("productGrid").innerHTML='<div class="empty-results">'+escapeHTML(message)+'</div>';document.getElementById("resultsCount").textContent="";}
+async function fetchProductFile(file){const response=await fetch(file.download_url);if(!response.ok)throw new Error("Unable to download "+file.name);const markdown=await response.text();const match=markdown.match(/^---\s*\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);if(!match)return null;const data=jsyaml.load(match[1]);if(!data||typeof data!=="object")return null;return {...data,image:imagePath(data.image),additional_images:listValues(data.additional_images,"image").map(imagePath),specifications:listValues(data.specifications,"specification")};}
+async function loadProducts(){setStatus("Loading products...");try{const response=await fetch(PRODUCTS_API,{headers:{Accept:"application/vnd.github+json"}});if(response.status===404){setStatus("No products have been published yet. Please check back soon.");return;}if(!response.ok)throw new Error("GitHub returned HTTP "+response.status);const files=await response.json();if(!Array.isArray(files))throw new Error("Unexpected response from GitHub.");const markdownFiles=files.filter(file=>file.type==="file"&&/\.md$/i.test(file.name));const loaded=await Promise.all(markdownFiles.map(file=>fetchProductFile(file).catch(error=>{console.error("Could not load product file:",file.name,error);return null;})));allProducts=loaded.filter(p=>p&&p.name&&p.available!==false);allProducts.sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured)));renderProducts(allProducts);}catch(error){console.error("IshakaShopping product loading failed:",error);setStatus("We couldn't load products right now. Please refresh the page. If the problem continues, contact IshakaShopping.");}}
+function renderProducts(products){currentProducts=products;const grid=document.getElementById("productGrid");document.getElementById("resultsCount").textContent=products.length+(products.length===1?" product":" products");if(!products.length){setStatus("No matching products found. Try another search or choose All products.");return;}grid.innerHTML=products.map((product,index)=>`<article class="product"><div class="product-image">${product.featured?'<span class="badge">Featured</span>':""}${product.image?`<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<div class=\'empty-results\'>Image unavailable</div>')">`:'<div class="empty-results">Image unavailable</div>'}</div><div class="product-info"><div class="product-category">${escapeHTML(product.category||"General")}</div><h3>${escapeHTML(product.name)}</h3><p class="product-description">${escapeHTML(product.short_description||"")}</p><div class="price">${escapeHTML(formatPrice(product.price))}</div><div class="product-actions"><button class="view-btn" type="button" data-product-index="${index}">View details</button></div></div></article>`).join("");grid.querySelectorAll("[data-product-index]").forEach(button=>button.addEventListener("click",()=>openProduct(Number(button.dataset.productIndex))));}
+function openProduct(index){const product=currentProducts[index];if(!product)return;const mainImage=document.getElementById("modalImage");mainImage.src=product.image||"";mainImage.alt=product.name||"Product image";document.getElementById("modalCategory").textContent=product.category||"";document.getElementById("modalName").textContent=product.name||"";document.getElementById("modalPrice").textContent=formatPrice(product.price);document.getElementById("modalDescription").textContent=product.description||product.short_description||"Contact us for more information about this product.";const specifications=document.getElementById("modalSpecifications");specifications.innerHTML="";const specs=product.specifications||[];(specs.length?specs:["Contact us for product specifications."]).forEach(spec=>{const li=document.createElement("li");li.textContent=spec;specifications.appendChild(li);});const stock=Number(product.stock||0);document.getElementById("modalAvailability").textContent=stock>0?"Availability: Please enquire to confirm stock":"Availability: Please enquire";const gallery=document.getElementById("modalGallery");gallery.innerHTML="";(product.additional_images||[]).forEach(image=>{const thumb=document.createElement("img");thumb.src=image;thumb.alt="Additional view of "+product.name;thumb.addEventListener("click",()=>{mainImage.src=image;});gallery.appendChild(thumb);});document.getElementById("modalOrderButton").onclick=()=>orderProduct(product.name,product.price);const modal=document.getElementById("productModal");modal.classList.add("active");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.getElementById("modalClose").focus();}
+function closeProductModal(){const modal=document.getElementById("productModal");modal.classList.remove("active");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+document.getElementById("modalClose").addEventListener("click",closeProductModal);document.getElementById("productModal").addEventListener("click",event=>{if(event.target.id==="productModal")closeProductModal();});document.addEventListener("keydown",event=>{if(event.key==="Escape")closeProductModal();});
+function orderProduct(name,price){const message=encodeURIComponent("Hello IshakaShopping, I would like to enquire about: "+name+". Price: "+formatPrice(price)+".");window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+message,"_blank","noopener,noreferrer");}
+function applyFilter(value){const term=value.trim().toLowerCase();const filtered=!term?allProducts:allProducts.filter(product=>[product.name,product.category,product.short_description,product.description,...(product.specifications||[])].join(" ").toLowerCase().includes(term));renderProducts(filtered);document.getElementById("productsHeading").textContent=term?"Search results":"Shop products";document.querySelectorAll(".category-nav a[data-filter]").forEach(link=>link.classList.toggle("active",(link.dataset.filter==="all"&&!term)||link.dataset.filter.toLowerCase()===term));}
+document.getElementById("searchForm").addEventListener("submit",event=>{event.preventDefault();applyFilter(document.getElementById("searchInput").value);document.getElementById("products").scrollIntoView({behavior:"smooth"});});
+document.getElementById("searchInput").addEventListener("input",event=>{applyFilter(event.target.value);});
+document.querySelectorAll(".category-nav a[data-filter]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();const value=link.dataset.filter;document.getElementById("searchInput").value=value==="all"?"":value;applyFilter(value==="all"?"":value);document.getElementById("products").scrollIntoView({behavior:"smooth"});}));
+document.querySelectorAll(".category-tile[data-category]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();const value=link.dataset.category;document.getElementById("searchInput").value=value;applyFilter(value);document.getElementById("products").scrollIntoView({behavior:"smooth"});}));
+document.querySelectorAll("[data-footer-filter]").forEach(link=>link.addEventListener("click",()=>{const value=link.dataset.footerFilter;document.getElementById("searchInput").value=value;applyFilter(value);}));
 loadProducts();
 </script>
 </body>
