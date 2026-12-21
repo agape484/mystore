@@ -169,7 +169,121 @@ footer{background:var(--navy);color:#fff;margin-top:90px;padding:55px 25px 25px}
     font-size: 13px;
     min-height: 55px;
   }
-}  
+} 
+  /* ISHAKASHOPPING - MOBILE EXPERIENCE IMPROVEMENTS */
+
+@media (max-width: 600px) {
+
+  /* Better mobile header */
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .logo {
+    font-size: 25px;
+    justify-self: start;
+  }
+
+  .search {
+    order: initial;
+    width: 100%;
+    max-width: none;
+  }
+
+  .search input {
+    min-height: 46px;
+    font-size: 14px;
+  }
+
+  /* Organised navigation links */
+  .header-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .header-actions a {
+    padding: 9px 2px;
+    border: 1px solid #edf0f3;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  /* Smooth category navigation */
+  .nav-inner {
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 20px;
+    padding: 13px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Better product cards on phones */
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product {
+    min-width: 0;
+  }
+
+  .product-image {
+    height: 150px;
+  }
+
+  .product-info {
+    padding: 11px;
+  }
+
+  .product-info h3 {
+    font-size: 13px;
+    line-height: 1.4;
+    min-height: 55px;
+  }
+
+  .price {
+    font-size: 14px;
+  }
+
+  .order-btn {
+    min-height: 44px;
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+
+  /* Better product details on phones */
+  .product-modal {
+    padding: 10px;
+  }
+
+  .modal-content {
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
+    margin: 10px auto;
+  }
+
+  .modal-image {
+    height: 220px;
+    min-height: 220px;
+  }
+
+  .modal-details {
+    padding: 18px;
+  }
+
+}
 </style>
 </head>
 
