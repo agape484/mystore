@@ -92,6 +92,84 @@ footer{background:var(--navy);color:#fff;margin-top:90px;padding:55px 25px 25px}
 .availability{margin-top:15px;font-size:13px;font-weight:700}
 @media(max-width:850px){.categories,.products{grid-template-columns:repeat(2,1fr)}.hero-box{padding:40px;min-height:400px}.promo{margin:50px 20px;padding:35px}}
 @media(max-width:600px){.header-inner{flex-wrap:wrap;gap:13px;padding:15px}.logo{font-size:24px}.search{order:3;flex-basis:100%;max-width:none}.header-actions{gap:12px;font-size:12px}.nav-inner{gap:24px;padding:12px 16px}.hero{padding:0 14px;margin-top:18px}.hero-box{min-height:390px;padding:27px;border-radius:10px}.hero h1{font-size:38px}.section{margin:55px auto;padding:0 15px}.section-heading h2{font-size:23px}.category{height:160px}.categories,.products{gap:12px}.product-image{height:165px}.product-info{padding:12px}.product-info h3{font-size:13px}.price{font-size:15px}.promo{display:block;margin:45px 15px;padding:28px}.promo h2{font-size:25px}.promo .primary-btn{margin-top:22px}.features{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}.modal-content{grid-template-columns:1fr}.modal-image{min-height:250px;height:250px}.modal-details{padding:22px}}
+/* ISHAKASHOPPING PRODUCT CARD ALIGNMENT FIX */
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.product-image {
+  height: 220px;
+  flex-shrink: 0;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 17px;
+}
+
+.product-info h3 {
+  min-height: 63px;
+  line-height: 1.4;
+  margin: 9px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-info .price {
+  margin-bottom: 15px;
+}
+
+.order-btn {
+  margin-top: auto;
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-image {
+    height: 160px;
+  }
+
+  .product-info {
+    padding: 12px;
+  }
+
+  .product-info h3 {
+    font-size: 13px;
+    min-height: 55px;
+  }
+}  
 </style>
 </head>
 
