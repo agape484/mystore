@@ -181,12 +181,12 @@ footer{background:var(--navy);color:#fff;margin-top:90px;padding:55px 25px 25px}
 
 <section class="section">
   <div class="section-heading">
-    <div><h2>Why shop with MyStore?</h2><p>Shopping made convenient and straightforward.</p></div>
+    <div><h2>Why shop with IshakaShopping?</h2><p>Enjoy convenient online shopping, reliable communication and doorstep delivery around Ishaka.</p></div>
   </div>
   <div class="features">
     <div class="feature"><div class="feature-icon">✦</div><h3>Quality Products</h3><p>Discover carefully selected products for your home and everyday needs.</p></div>
     <div class="feature"><div class="feature-icon">♡</div><h3>Easy Ordering</h3><p>Contact us directly on WhatsApp to enquire and place your orders.</p></div>
-    <div class="feature"><div class="feature-icon">⌂</div><h3>Convenient Shopping</h3><p>Browse our collection from the comfort of your home.</p></div>
+    <div class="feature"><div class="feature-icon">⌂</div><h3>Convenient Shopping</h3><p>Shop from wherever you are and enjoy delivery to your doorstep around Ishaka.</p></div>
   </div>
 </section>
 </main>
@@ -227,15 +227,13 @@ footer{background:var(--navy);color:#fff;margin-top:90px;padding:55px 25px 25px}
   <a href="contact.html">Contact Us</a>
 </div>
   </div>
-  <div class="copyright">© <span id="year"></span> MyStore Uganda. All rights reserved.</div>
+  <div class="copyright">© <span id="year"></span> IshakaShopping. All rights reserved.</div>
 </footer>
-
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 <script>
 "use strict";
 
-// Add your WhatsApp number later, including country code but without the + sign.
-// Example format for Uganda: 2567XXXXXXXX
+// IshakaShopping WhatsApp ordering number.
 const WHATSAPP_NUMBER = "256753675697";
 
 // Public GitHub repository containing Decap CMS product Markdown files.
@@ -337,8 +335,8 @@ async function loadProducts() {
     currentProducts = allProducts;
     renderProducts(currentProducts);
   } catch (error) {
-    console.error("MyStore product loading failed:", error);
-    setStatus("We couldn't load products right now. Please refresh the page. If the problem continues, contact MyStore.");
+    console.error("IshakaShopping product loading failed:", error);
+    setStatus("We couldn't load products right now. Please refresh the page. If the problem continues, contact IshakaShopping.");
   }
 }
 
@@ -448,7 +446,7 @@ function orderProduct(productName, price) {
     return;
   }
   const message = encodeURIComponent(
-    "Hello MyStore, I would like to enquire about: " + productName +
+    "Hello IshakaShopping, I would like to enquire about: " + productName +
     ". Price: " + formatPrice(price) + "."
   );
   window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message, "_blank", "noopener");
