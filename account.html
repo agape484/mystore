@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Account | IshakaShopping</title>
+<meta name="theme-color" content="#102a43">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--orange:#f28c38;--ink:#243b53;--muted:#718096;--line:#e8edf2;--soft:#f5f7fa;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--soft);font-family:'DM Sans',sans-serif;color:var(--ink);line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line);padding:17px 22px}.head{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}.logo{font:800 25px Manrope,sans-serif;color:var(--navy);text-decoration:none}.logo span{color:var(--orange)}.back{color:var(--blue);font-weight:700;text-decoration:none;font-size:13px}
+main{max-width:1050px;margin:35px auto;padding:0 18px}.intro{text-align:center;margin-bottom:24px}.intro h1{font:800 27px Manrope,sans-serif;color:var(--navy);margin:0 0 6px}.intro p{color:var(--muted);font-size:14px;margin:0}
+.card{max-width:570px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:25px;box-shadow:0 8px 28px #102a430d}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}.tab{border:1px solid var(--line);background:#fff;padding:11px;border-radius:6px;font-weight:800;color:var(--navy)}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+label{display:block;font-size:12px;font-weight:800;color:var(--navy);margin:13px 0 5px}input,textarea{width:100%;padding:12px;border:1px solid #dce4ec;border-radius:6px;font:14px 'DM Sans',sans-serif;color:var(--ink);outline:none}input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa15}textarea{min-height:75px;resize:vertical}
+.primary{width:100%;border:0;background:var(--orange);color:#fff;border-radius:6px;padding:13px;font-weight:800;margin-top:18px}.primary:disabled{opacity:.6;cursor:wait}.linkbtn{border:0;background:none;color:var(--blue);font-weight:700;padding:12px 0 0;cursor:pointer}
+.note{font-size:11px;color:var(--muted);margin-top:13px;line-height:1.6}.status{display:none;margin:0 0 15px;padding:11px;border-radius:6px;font-size:13px}.status.show{display:block}.status.ok{background:#eaf7ef;color:#176b3a}.status.err{background:#fff0ef;color:#a52820}
+.hidden{display:none!important}.profile-title{font:800 20px Manrope,sans-serif;color:var(--navy);margin:0 0 5px}.signed{font-size:12px;color:var(--muted);margin-bottom:12px;overflow-wrap:anywhere}
+@media(max-width:600px){main{margin:22px auto}.card{padding:18px}.intro h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="head"><a class="logo" href="index.html">Ishaka<span>Shopping.</span></a><a class="back" href="index.html">← Back to shopping</a></div></header>
+<main>
+  <div class="intro"><h1>Your IshakaShopping account</h1><p>Create an account to save your delivery details and access customer services.</p></div>
+  <section class="card">
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="authArea">
+      <div class="tabs"><button class="tab active" id="loginTab" type="button">Log in</button><button class="tab" id="signupTab" type="button">Create account</button></div>
+      <form id="authForm">
+        <div id="nameWrap" class="hidden"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" maxlength="100"></div>
+        <label for="email">Email address</label><input id="email" type="email" autocomplete="email" required maxlength="254">
+        <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
+        <div id="signupExtra" class="hidden">
+          <label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="e.g. 07XXXXXXXX">
+          <label for="area">Delivery area</label><input id="area" maxlength="100" placeholder="Your area in or around Ishaka">
+        </div>
+        <button class="primary" id="submitAuth" type="submit">Log in</button>
+      </form>
+      <button class="linkbtn" id="forgotBtn" type="button">Forgot your password?</button>
+      <p class="note">When you create an account, Supabase may send a confirmation email. Check your inbox and spam folder. Your password is handled by Supabase Authentication.</p>
+    </div>
+    <div id="recoveryArea" class="hidden">
+      <h2 class="profile-title">Choose a new password</h2>
+      <form id="recoveryForm">
+        <label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required>
+        <button class="primary" id="updatePassword" type="submit">Update password</button>
+      </form>
+  </div>
+  <div id="profileArea" class="hidden">
+      <h2 class="profile-title">Your delivery profile</h2><div class="signed" id="signedEmail"></div>
+      <form id="profileForm">
+        <label for="profileName">Full name</label><input id="profileName" autocomplete="name" maxlength="100" required>
+        <label for="profilePhone">Phone number</label><input id="profilePhone" type="tel" autocomplete="tel" maxlength="25" required>
+        <label for="profileArea">Delivery area</label><input id="profileArea" maxlength="100" placeholder="Your area in or around Ishaka">
+        <label for="profileAddress">Delivery address / directions</label><textarea id="profileAddress" maxlength="500" placeholder="Enter directions that will help us deliver to you"></textarea>
+        <button class="primary" id="saveProfile" type="submit">Save delivery details</button>
+      </form>
+      <button class="linkbtn" id="logoutBtn" type="button">Log out</button>
+      <p class="note">Keep your phone number and delivery directions up to date. Do not enter payment card details here.</p>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+const SUPABASE_URL = "https://myfmzpovsykmtufqwexn.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_cmw5DF8Fu8mD1qZ0SH5DVw_2p1qgAAO";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let mode = "login";
+const $ = id => document.getElementById(id);
+function showStatus(message,kind="ok"){const box=$("status");box.textContent=message;box.className="status show "+kind;}
+function clearStatus(){$("status").className="status";}
+function setBusy(button,busy,label){button.disabled=busy;button.textContent=busy?"Please wait…":label;}
+function setMode(next){mode=next;clearStatus();$("loginTab").classList.toggle("active",mode==="login");$("signupTab").classList.toggle("active",mode==="signup");$("nameWrap").classList.toggle("hidden",mode!=="signup");$("signupExtra").classList.toggle("hidden",mode!=="signup");$("forgotBtn").classList.toggle("hidden",mode!=="login");$("submitAuth").textContent=mode==="login"?"Log in":"Create account";$("password").autocomplete=mode==="login"?"current-password":"new-password";$("password").value="";}
+$("loginTab").addEventListener("click",()=>setMode("login"));
+$("signupTab").addEventListener("click",()=>setMode("signup"));
+async function loadProfile(user){
+  $("authArea").classList.add("hidden");$("profileArea").classList.remove("hidden");$("signedEmail").textContent=user.email||"";
+  const {data,error}=await db.from("profiles").select("full_name,phone,area,delivery_address").eq("id",user.id).maybeSingle();
+  if(error){showStatus("You are logged in, but we could not load your saved profile. Please try refreshing.", "err");return;}
+  $("profileName").value=data?.full_name||user.user_metadata?.full_name||"";
+  $("profilePhone").value=data?.phone||"";
+  $("profileArea").value=data?.area||"";
+  $("profileAddress").value=data?.delivery_address||"";
+}
+async function checkSession(){const {data,error}=await db.auth.getSession();if(error){showStatus(error.message,"err");return;}if(data.session)await loadProfile(data.session.user);}
+$("authForm").addEventListener("submit",async event=>{
+  event.preventDefault();clearStatus();const button=$("submitAuth"),label=mode==="login"?"Log in":"Create account";setBusy(button,true,label);
+  const email=$("email").value.trim(),password=$("password").value;
+  try{
+    if(mode==="signup"){
+      const full_name=$("fullName").value.trim();if(!full_name)throw new Error("Please enter your full name.");
+      const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+"/account.html",data:{full_name,phone:$("phone").value.trim(),area:$("area").value.trim()}}});
+      if(error)throw error;
+      if(data.session){await loadProfile(data.session.user);showStatus("Your account has been created.");}
+      else showStatus("Registration received. Check your email and click the confirmation link before logging in.");
+    }else{
+      const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await loadProfile(data.user);showStatus("You are now logged in.");
+    }
+  }catch(error){showStatus(error.message||"Something went wrong. Please try again.","err");}
+  finally{setBusy(button,false,label);}
+});
+$("forgotBtn").addEventListener("click",async()=>{
+  clearStatus();const email=$("email").value.trim();if(!email){showStatus("Enter your email address first, then choose Forgot your password.","err");return;}
+  try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/account.html"});if(error)throw error;showStatus("If an account exists for that email, a password-reset link has been sent. Check your inbox and spam folder.");}
+  catch(error){showStatus(error.message||"We could not send the reset email.","err");}
+});
+$("profileForm").addEventListener("submit",async event=>{
+  event.preventDefault();clearStatus();const button=$("saveProfile");setBusy(button,true,"Save delivery details");
+  try{
+    const {data:{user},error:authError}=await db.auth.getUser();if(authError)throw authError;if(!user)throw new Error("Your session has expired. Please log in again.");
+    const profile={id:user.id,full_name:$("profileName").value.trim(),phone:$("profilePhone").value.trim(),area:$("profileArea").value.trim(),delivery_address:$("profileAddress").value.trim()};
+    const {error}=await db.from("profiles").upsert(profile,{onConflict:"id"});if(error)throw error;showStatus("Your delivery details have been saved.");
+  }catch(error){showStatus(error.message||"We could not save your details.","err");}
+  finally{setBusy(button,false,"Save delivery details");}
+});
+$("recoveryForm").addEventListener("submit",async event=>{
+  event.preventDefault();clearStatus();const button=$("updatePassword");setBusy(button,true,"Update password");
+  try{const {error}=await db.auth.updateUser({password:$("newPassword").value});if(error)throw error;$("recoveryArea").classList.add("hidden");$("newPassword").value="";showStatus("Your password has been updated. You can now use it to log in.");}
+  catch(error){showStatus(error.message||"We could not update your password.","err");}
+  finally{setBusy(button,false,"Update password");}
+});
+$("logoutBtn").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){showStatus(error.message,"err");return;}$("profileArea").classList.add("hidden");$("authArea").classList.remove("hidden");setMode("login");showStatus("You have logged out.");});
+db.auth.onAuthStateChange(async(event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){ $("authArea").classList.add("hidden");$("profileArea").classList.add("hidden");$("recoveryArea").classList.remove("hidden"); }
+  else if(session&&event==="SIGNED_IN"){await loadProfile(session.user);}
+});
+checkSession();
+</script>
+</body>
+</html>
