@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43"><title>Admin Dashboard | IshakaShopping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--orange:#f28c38;--ink:#243b53;--muted:#627d98;--line:#d9e2ec;--bg:#f3f6fa;--green:#16804a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:"DM Sans",sans-serif;color:var(--ink)}header{background:var(--navy);color:white;padding:17px 20px}header .inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:800 20px Manrope,sans-serif;color:white;text-decoration:none}header a{color:white;text-decoration:none}.wrap{max-width:1150px;margin:26px auto;padding:0 16px 50px}h1{font:800 27px Manrope,sans-serif;color:var(--navy);margin:0 0 5px}.sub{color:var(--muted);margin:0 0 22px}.notice{display:none;padding:13px 15px;border-radius:10px;margin:12px 0 18px;line-height:1.5}.notice.show{display:block}.err{background:#fff0f0;color:#9b1c1c}.ok{background:#eaf7ef;color:#17643a}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.stat,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 4px 15px #102a4308}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font:800 22px Manrope,sans-serif;color:var(--navy);margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:18px 0}.toolbar input,.toolbar select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:white;font:inherit}.toolbar input{min-width:230px;flex:1}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#e8eff7;color:var(--navy)}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:780px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf1f5;vertical-align:top;font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}td strong{color:var(--navy)}.ref{font-size:10px;color:var(--muted);overflow-wrap:anywhere;max-width:170px}.items{font-size:12px;line-height:1.6;color:var(--muted);min-width:140px}.customer{min-width:150px;line-height:1.5}.status-select{padding:8px;border:1px solid var(--line);border-radius:7px;max-width:170px;background:white}.save{display:block;margin-top:6px;padding:7px 9px;border:0;border-radius:7px;background:var(--green);color:white;font-weight:700;cursor:pointer}.empty{padding:22px;text-align:center;color:var(--muted)}.hidden{display:none!important}.foot{font-size:12px;color:var(--muted);margin-top:15px}@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}header .inner{align-items:flex-start;flex-direction:column}.wrap{margin-top:20px}}
+</style></head>
+<body>
+<header><div class="inner"><a class="brand" href="index.html">IshakaShopping · Admin</a><div><a href="index.html">View shop</a> &nbsp;|&nbsp; <a href="account.html">My Account</a></div></div></header>
+<main class="wrap">
+<h1>Order management</h1><p class="sub">Review customer orders and update their progress.</p>
+<div id="notice" class="notice" role="status"></div>
+<div id="denied" class="panel hidden"><strong>Administrator access required.</strong><p>Your current account does not have the administrator role. Sign in with the authorized administrator account.</p><a href="account.html">Go to My Account</a></div>
+<section id="dashboard" class="hidden">
+<div class="stats">
+<div class="stat"><span>Total orders</span><strong id="totalOrders">—</strong></div>
+<div class="stat"><span>Awaiting processing</span><strong id="newOrders">—</strong></div>
+<div class="stat"><span>Out for delivery</span><strong id="deliveryOrders">—</strong></div>
+<div class="stat"><span>Delivered value*</span><strong id="deliveredValue">—</strong></div>
+</div>
+<div class="toolbar"><input id="search" type="search" placeholder="Search customer, phone or order reference"><select id="filter"><option value="all">All statuses</option><option value="received">Order received</option><option value="processing">Processing</option><option value="ready_for_dispatch">Ready for dispatch</option><option value="out_for_delivery">Out for delivery</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select><button class="btn secondary" id="refresh">Refresh orders</button></div>
+<div class="panel"><div class="tablewrap"><table><thead><tr><th>Order</th><th>Customer & delivery</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody id="ordersBody"><tr><td colspan="5" class="empty">Loading orders…</td></tr></tbody></table></div></div>
+<p class="foot">*Delivered value is the sum of order totals currently marked delivered. Order totals and product prices are customer-submitted estimates and must be checked against the current product catalogue before accepting payment or dispatching.</p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+const SUPABASE_URL="https://myfmzpovsykmtufqwexn.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_cmw5DF8Fu8mD1qZ0SH5DVw_2p1qgAAO";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+let allOrders=[];
+const statuses=[["received","Order received"],["processing","Processing"],["ready_for_dispatch","Ready for dispatch"],["out_for_delivery","Out for delivery"],["delivered","Delivered"],["cancelled","Cancelled"]];
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(v){return "UGX "+Number(v||0).toLocaleString("en-UG",{maximumFractionDigits:0});}
+function say(message,type="ok"){$("notice").textContent=message;$("notice").className="notice show "+type;}
+function date(v){const d=new Date(v);return Number.isNaN(d.getTime())?"":d.toLocaleString("en-UG",{dateStyle:"medium",timeStyle:"short"});}
+async function loadOrders(){
+ $("ordersBody").innerHTML='<tr><td colspan="5" class="empty">Loading orders…</td></tr>';
+ const {data:orders,error}=await db.from("orders").select("id,customer_id,customer_name,phone,delivery_address,area,total_amount,currency,status,customer_notes,created_at").order("created_at",{ascending:false}).limit(250);
+ if(error)throw error;
+ allOrders=orders||[];
+ const ids=allOrders.map(o=>o.id);
+ let items=[];
+ if(ids.length){const result=await db.from("order_items").select("order_id,product_name,quantity,unit_price,line_total").in("order_id",ids);if(result.error)throw result.error;items=result.data||[];}
+ const grouped={};items.forEach(i=>(grouped[i.order_id]||(grouped[i.order_id]=[])).push(i));
+ allOrders=allOrders.map(o=>({...o,items:grouped[o.id]||[]}));
+ $("totalOrders").textContent=allOrders.length;
+ $("newOrders").textContent=allOrders.filter(o=>o.status==="received").length;
+ $("deliveryOrders").textContent=allOrders.filter(o=>o.status==="out_for_delivery").length;
+ $("deliveredValue").textContent=money(allOrders.filter(o=>o.status==="delivered").reduce((s,o)=>s+Number(o.total_amount||0),0));
+ render();
+}
+function render(){
+ const term=$("search").value.trim().toLowerCase(),filter=$("filter").value;
+ const list=allOrders.filter(o=>(filter==="all"||o.status===filter)&&(!term||[o.id,o.customer_name,o.phone,o.area].some(v=>String(v||"").toLowerCase().includes(term))));
+ if(!list.length){$("ordersBody").innerHTML='<tr><td colspan="5" class="empty">No matching orders found.</td></tr>';return;}
+ $("ordersBody").innerHTML=list.map(o=>{
+ const options=statuses.map(([v,l])=>`<option value="${v}" ${o.status===v?"selected":""}>${l}</option>`).join("");
+ const lines=o.items.map(i=>`${esc(i.product_name)} × ${Number(i.quantity)||0}`).join("<br>")||"No order items found";
+ return `<tr><td><strong>${date(o.created_at)}</strong><div class="ref">${esc(o.id)}</div></td><td class="customer"><strong>${esc(o.customer_name)}</strong><br>${esc(o.phone)}<br>${esc(o.area)}<br>${esc(o.delivery_address)}${o.customer_notes?`<br><em>Note: ${esc(o.customer_notes)}</em>`:""}</td><td class="items">${lines}</td><td><strong>${esc(o.currency||"UGX")} ${Number(o.total_amount||0).toLocaleString("en-UG",{maximumFractionDigits:0})}</strong></td><td><select class="status-select" id="status-${esc(o.id)}">${options}</select><button class="save" data-id="${esc(o.id)}">Save status</button></td></tr>`;
+ }).join("");
+ document.querySelectorAll(".save").forEach(button=>button.addEventListener("click",()=>updateStatus(button.dataset.id,button)));
+}
+async function updateStatus(id,button){
+ const select=$("status-"+id),newStatus=select.value;
+ button.disabled=true;button.textContent="Saving…";
+ const {error}=await db.from("orders").update({status:newStatus,updated_at:new Date().toISOString()}).eq("id",id);
+ if(error){say("Could not update this order: "+error.message,"err");button.disabled=false;button.textContent="Save status";return;}
+ say("Order status updated successfully.");await loadOrders();button.disabled=false;
+}
+async function init(){
+ const {data,error}=await db.auth.getSession();
+ if(error){say(error.message,"err");return;}
+ const user=data.session?.user;
+ if(!user){$("denied").classList.remove("hidden");say("Please sign in with the administrator account first.","err");return;}
+ if(user.app_metadata?.role!=="admin"){$("denied").classList.remove("hidden");return;}
+ $("dashboard").classList.remove("hidden");
+ try{await loadOrders();}catch(e){say("Could not load orders: "+e.message,"err");}
+}
+$("search").addEventListener("input",render);$("filter").addEventListener("change",render);
+$("refresh").addEventListener("click",async()=>{try{await loadOrders();say("Orders refreshed.");}catch(e){say(e.message,"err");}});
+init();
+</script></body></html>
