@@ -18,6 +18,7 @@ label{display:block;font-size:12px;font-weight:800;color:var(--navy);margin:13px
 .primary{width:100%;border:0;background:var(--orange);color:#fff;border-radius:6px;padding:13px;font-weight:800;margin-top:18px}.primary:disabled{opacity:.6;cursor:wait}.linkbtn{border:0;background:none;color:var(--blue);font-weight:700;padding:12px 0 0;cursor:pointer}
 .note{font-size:11px;color:var(--muted);margin-top:13px;line-height:1.6}.status{display:none;margin:0 0 15px;padding:11px;border-radius:6px;font-size:13px}.status.show{display:block}.status.ok{background:#eaf7ef;color:#176b3a}.status.err{background:#fff0ef;color:#a52820}
 .hidden{display:none!important}.profile-title{font:800 20px Manrope,sans-serif;color:var(--navy);margin:0 0 5px}.signed{font-size:12px;color:var(--muted);margin-bottom:12px;overflow-wrap:anywhere}
+.orders-panel{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}.order-card{border:1px solid var(--line);border-radius:9px;padding:14px;margin:12px 0;background:#fff}.order-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.order-ref{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.order-status{display:inline-block;padding:4px 9px;border-radius:20px;background:#eaf2fb;color:#174e7a;font-size:11px;font-weight:800}.order-items{font-size:12px;color:var(--muted);margin:10px 0;line-height:1.7}.order-bottom{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #edf1f5;padding-top:10px;font-size:13px}.order-date{font-size:11px;color:var(--muted)}
 @media(max-width:600px){main{margin:22px auto}.card{padding:18px}.intro h1{font-size:23px}}
 </style>
 </head>
@@ -58,6 +59,12 @@ label{display:block;font-size:12px;font-weight:800;color:var(--navy);margin:13px
         <label for="profileAddress">Delivery address / directions</label><textarea id="profileAddress" maxlength="500" placeholder="Enter directions that will help us deliver to you"></textarea>
         <button class="primary" id="saveProfile" type="submit">Save delivery details</button>
       </form>
+      <section class="orders-panel" aria-labelledby="ordersHeading">
+        <h2 class="profile-title" id="ordersHeading" style="margin-top:28px">Your orders</h2>
+        <p class="note" style="margin-top:0">View your order requests and their latest status.</p>
+        <div id="ordersStatus" class="status" role="status" aria-live="polite"></div>
+        <div id="ordersList"><p class="note">Loading your orders…</p></div>
+      </section>
       <button class="linkbtn" id="logoutBtn" type="button">Log out</button>
       <p class="note">Keep your phone number and delivery directions up to date. Do not enter payment card details here.</p>
     </div>
@@ -80,12 +87,51 @@ $("signupTab").addEventListener("click",()=>setMode("signup"));
 async function loadProfile(user){
   $("authArea").classList.add("hidden");$("profileArea").classList.remove("hidden");$("signedEmail").textContent=user.email||"";
   const {data,error}=await db.from("profiles").select("full_name,phone,area,delivery_address").eq("id",user.id).maybeSingle();
-  if(error){showStatus("You are logged in, but we could not load your saved profile. Please try refreshing.", "err");return;}
+  if(error){showStatus("You are logged in, but we could not load your saved profile. Please try refreshing.", "err");}
   $("profileName").value=data?.full_name||user.user_metadata?.full_name||"";
   $("profilePhone").value=data?.phone||"";
   $("profileArea").value=data?.area||"";
   $("profileAddress").value=data?.delivery_address||"";
+  await loadOrders(user.id);
 }
+function orderStatusLabel(status){
+  const labels={received:"Order received",processing:"Processing",ready_for_dispatch:"Ready for dispatch",out_for_delivery:"Out for delivery",delivered:"Delivered",cancelled:"Cancelled"};
+  return labels[status]||"Status pending";
+}
+function formatOrderDate(value){
+  const date=new Date(value);return Number.isNaN(date.getTime())?"":date.toLocaleString("en-UG",{dateStyle:"medium",timeStyle:"short"});
+}
+async function loadOrders(userId){
+  const box=$("ordersList"),statusBox=$("ordersStatus");
+  box.innerHTML='<p class="note">Loading your orders…</p>';statusBox.className="status";
+  try{
+    const {data:orders,error}=await db.from("orders")
+      .select("id,total_amount,currency,status,created_at,area")
+      .eq("customer_id",userId).order("created_at",{ascending:false}).limit(30);
+    if(error)throw error;
+    if(!orders||orders.length===0){box.innerHTML='<p class="note">You have not placed any orders yet. <a href="index.html">Start shopping</a>.</p>';return;}
+    const ids=orders.map(order=>order.id);
+    const {data:items,error:itemError}=await db.from("order_items")
+      .select("order_id,product_name,quantity,unit_price,line_total").in("order_id",ids);
+    if(itemError)throw itemError;
+    const grouped={};
+    (items||[]).forEach(item=>{(grouped[item.order_id]||(grouped[item.order_id]=[])).push(item);});
+    box.innerHTML=orders.map(order=>{
+      const lines=(grouped[order.id]||[]).map(item=>`${escapeText(item.product_name)} × ${Number(item.quantity)||0}`).join("<br>")||"Order items unavailable";
+      const currency=order.currency||"UGX";
+      const total=Number(order.total_amount||0).toLocaleString("en-UG",{maximumFractionDigits:0});
+      return `<article class="order-card">
+        <div class="order-top"><div><strong>Order</strong><div class="order-ref">${escapeText(order.id)}</div><div class="order-date">${formatOrderDate(order.created_at)}</div></div><span class="order-status">${orderStatusLabel(order.status)}</span></div>
+        <div class="order-items">${lines}</div>
+        <div class="order-bottom"><span>${escapeText(order.area||"")}</span><strong>${escapeText(currency)} ${total}</strong></div>
+      </article>`;
+    }).join("");
+  }catch(error){
+    console.error("Order history error:",error);
+    box.innerHTML='<p class="note">We could not load your orders. Please refresh the page and try again.</p>';
+  }
+}
+function escapeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function checkSession(){const {data,error}=await db.auth.getSession();if(error){showStatus(error.message,"err");return;}if(data.session)await loadProfile(data.session.user);}
 $("authForm").addEventListener("submit",async event=>{
   event.preventDefault();clearStatus();const button=$("submitAuth"),label=mode==="login"?"Log in":"Create account";setBusy(button,true,label);
