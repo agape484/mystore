@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a43">
+<title>Checkout | IshakaShopping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--orange:#f28c38;--ink:#243b53;--muted:#627d98;--line:#d9e2ec;--bg:#f5f8fb;--green:#128c55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}header{background:var(--navy);color:#fff;padding:18px 20px}header .bar{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{color:#fff;text-decoration:none;font-weight:700}.brand{font:800 20px Manrope,sans-serif}.wrap{max-width:1000px;margin:28px auto;padding:0 16px 40px}.intro h1{font:800 28px Manrope,sans-serif;color:var(--navy);margin:0 0 6px}.intro p{color:var(--muted);margin:0 0 22px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #102a430b}.card h2{font:700 18px Manrope,sans-serif;color:var(--navy);margin:0 0 16px}label{display:block;font-weight:600;font-size:13px;margin:13px 0 6px}input,textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:12px;font:inherit;color:var(--ink);background:#fff}textarea{min-height:84px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.5}.btn{border:0;border-radius:10px;padding:13px 18px;background:var(--blue);color:#fff;font:700 15px "DM Sans";cursor:pointer;width:100%;margin-top:15px}.btn:disabled{opacity:.6;cursor:wait}.status{display:none;padding:12px;border-radius:9px;margin:0 0 15px;font-size:14px;line-height:1.45}.status.show{display:block}.status.err{background:#fff0f0;color:#9b1c1c}.status.ok{background:#eaf7ef;color:#17643a}.line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf2f7;font-size:14px}.line:last-child{border:0}.total{display:flex;justify-content:space-between;font-weight:800;color:var(--navy);font-size:18px;padding-top:16px}.empty{padding:15px;background:#f8fafc;border-radius:10px;color:var(--muted)}.loginbox{background:#fff7ed;border:1px solid #fed7aa;padding:15px;border-radius:10px;margin-bottom:16px;line-height:1.5}.loginbox a{color:var(--blue);font-weight:700}.foot{font-size:12px;color:var(--muted);line-height:1.55;margin-top:15px}@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{margin-top:20px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="index.html">IshakaShopping</a><a href="index.html">← Continue shopping</a></div></header>
+<main class="wrap">
+  <div class="intro"><h1>Checkout</h1><p>Review your cart and provide the details needed for delivery.</p></div>
+  <div id="status" class="status" role="status"></div>
+  <div id="loginBox" class="loginbox" hidden>You need to <a href="account.html">log in or create an account</a> before placing a website order. Your cart will remain saved on this device.</div>
+  <div class="grid">
+    <section class="card">
+      <h2>Delivery information</h2>
+      <form id="checkoutForm">
+        <label for="customerName">Full name</label><input id="customerName" autocomplete="name" required>
+        <label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" required placeholder="e.g. 07... or 256...">
+        <label for="area">Delivery area</label><input id="area" required placeholder="e.g. Ishaka, Kabwohe">
+        <label for="address">Delivery directions / address</label><textarea id="address" required placeholder="Describe where the rider should deliver"></textarea>
+        <label for="notes">Additional notes (optional)</label><textarea id="notes" placeholder="Any useful delivery instructions"></textarea>
+        <button class="btn" id="placeOrder" type="submit">Submit order request</button>
+      </form>
+      <p class="foot">Submitting creates an order request, not a payment. IshakaShopping will contact you to confirm product availability, final prices and delivery arrangements. Do not send money until your order has been confirmed through the official customer contact.</p>
+    </section>
+    <aside class="card">
+      <h2>Your order</h2>
+      <div id="cartLines"><div class="empty">Loading your cart…</div></div>
+      <div id="cartTotal" class="total"></div>
+    </aside>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+const SUPABASE_URL="https://myfmzpovsykmtufqwexn.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_cmw5DF8Fu8mD1qZ0SH5DVw_2p1qgAAO";
+const PRODUCTS_API="https://api.github.com/repos/agape484/mystore/contents/products";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+let cart=readStore("ishaka_cart",[]);
+let products=[];
+let currentUser=null;
+function readStore(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v:fallback;}catch(_){return fallback;}}
+function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(e){console.warn(e);}}
+function keyOf(p){return String(p.name||"").toLowerCase().trim();}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(v){return "UGX "+Number(v||0).toLocaleString("en-UG",{maximumFractionDigits:0});}
+function listValues(value,key){if(!Array.isArray(value))return [];return value.map(x=>typeof x==="string"?x:(x&&typeof x==="object"?x[key]||"":"")).filter(Boolean);}
+function imagePath(value){if(!value)return "";if(/^https?:\/\//i.test(value))return value;return value.startsWith("/")?value:"/"+value;}
+async function fetchProductFile(file){const r=await fetch(file.download_url);if(!r.ok)throw new Error("Could not load a product file");const md=await r.text();const m=md.match(/^---\s*\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);if(!m)return null;const data=jsyaml.load(m[1]);if(!data||typeof data!=="object")return null;return {...data,image:imagePath(data.image),additional_images:listValues(data.additional_images,"image"),specifications:listValues(data.specifications,"specification")};}
+async function loadProducts(){const r=await fetch(PRODUCTS_API,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw new Error("The product catalogue could not be reached. Please try again.");const files=await r.json();const md=files.filter(f=>f.type==="file"&&/\.md$/i.test(f.name));const loaded=await Promise.all(md.map(f=>fetchProductFile(f).catch(e=>{console.warn(e);return null;})));products=loaded.filter(p=>p&&p.name&&p.available!==false);}
+function showStatus(message,type="ok"){$("status").textContent=message;$("status").className="status show "+type;}
+function renderCart(){const entries=cart.map(item=>({item,product:products.find(p=>keyOf(p)===item.key)}));const missing=entries.filter(x=>!x.product);const valid=entries.filter(x=>x.product);if(!valid.length){$("cartLines").innerHTML='<div class="empty">Your cart is empty. <a href="index.html">Return to the shop</a> to add products.</div>';$("cartTotal").textContent="";$("placeOrder").disabled=true;return;}
+$("cartLines").innerHTML=valid.map(({item,product})=>`<div class="line"><span>${esc(product.name)} × ${Number(item.qty)||1}</span><strong>${money(Number(product.price||0)*(Number(item.qty)||1))}</strong></div>`).join("")+(missing.length?'<p class="hint">Some saved cart products are no longer available and will not be included. Please review your cart.</p>':"");
+const total=valid.reduce((sum,{item,product})=>sum+Number(product.price||0)*(Number(item.qty)||1),0);$("cartTotal").innerHTML=`<span>Estimated total</span><span>${money(total)}</span>`;
+if(missing.length){$("placeOrder").disabled=true;showStatus("A product in your cart could not be found in the current catalogue. Please return to the shop and remove it before ordering.","err");}
+}
+async function init(){try{await loadProducts();renderCart();}catch(e){showStatus(e.message,"err");$("placeOrder").disabled=true;}
+const {data,error}=await db.auth.getSession();if(error){showStatus("Could not check your login. Please refresh the page.","err");return;}currentUser=data.session?.user||null;
+if(!currentUser){$("loginBox").hidden=false;$("placeOrder").disabled=true;return;}
+const {data:profile,error:profileError}=await db.from("profiles").select("full_name,phone,area,delivery_address").eq("id",currentUser.id).maybeSingle();
+if(profileError){showStatus("You are logged in, but saved delivery details could not be loaded. You can still enter them below.","err");}
+$("customerName").value=profile?.full_name||currentUser.user_metadata?.full_name||"";
+$("phone").value=profile?.phone||"";
+$("area").value=profile?.area||"";
+$("address").value=profile?.delivery_address||"";
+}
+$("checkoutForm").addEventListener("submit",async event=>{event.preventDefault();if(!currentUser){$("loginBox").hidden=false;return;}if(!cart.length){showStatus("Your cart is empty.","err");return;}
+const entries=cart.map(item=>({item,product:products.find(p=>keyOf(p)===item.key)}));
+if(entries.some(x=>!x.product)){showStatus("One or more products are no longer in the catalogue. Please review your cart.","err");return;}
+const items=entries.map(({item,product})=>({product_slug:String(product.slug||product.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),product_name:product.name,unit_price:Number(product.price||0),quantity:Number(item.qty)||1}));
+if(items.some(x=>!Number.isFinite(x.unit_price)||x.unit_price<0||!Number.isInteger(x.quantity)||x.quantity<1||x.quantity>20)){showStatus("A product price or quantity is invalid. Please update your cart.","err");return;}
+const button=$("placeOrder");button.disabled=true;button.textContent="Submitting order…";
+try{
+const payload={p_customer_name:$("customerName").value.trim(),p_phone:$("phone").value.trim(),p_delivery_address:$("address").value.trim(),p_area:$("area").value.trim(),p_customer_notes:$("notes").value.trim()||null,p_items:items};
+const {data:orderId,error}=await db.rpc("create_customer_order",payload);if(error)throw error;
+const {error:saveError}=await db.from("profiles").upsert({id:currentUser.id,full_name:payload.p_customer_name,phone:payload.p_phone,delivery_address:payload.p_delivery_address,area:payload.p_area,updated_at:new Date().toISOString()});
+if(saveError)console.warn("Order was saved but profile details could not be updated:",saveError);
+writeStore("ishaka_cart",[]);cart=[];
+$("cartLines").innerHTML='<div class="empty">Your order request has been submitted successfully.</div>';$("cartTotal").textContent="";
+$("checkoutForm").innerHTML=`<div class="status show ok"><strong>Order request received!</strong><br>Your reference number is <strong>${esc(orderId)}</strong>.<br>IshakaShopping will contact you to confirm availability, final prices and delivery.</div><p><a href="account.html">Go to My Account</a> · <a href="index.html">Continue shopping</a></p>`;
+}catch(error){console.error(error);showStatus(error.message||"We could not submit your order. Please try again or use WhatsApp checkout.","err");button.disabled=false;button.textContent="Submit order request";}
+});
+init();
+</script>
+</body>
+</html>
